@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6253e8"><title>Microjob20 Admin Demo</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#f7f6ff;color:#211d45;font-family:'Hind Siliguri',sans-serif}
+header{background:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 20px #31206b10}
+.brand{font-size:22px;font-weight:800}.brand span{color:#e95b9c}a{color:#6253e8;text-decoration:none;font-weight:700}
+main{max-width:1000px;margin:25px auto;padding:0 16px}.notice{padding:14px;background:#fff5d9;border:1px solid #ffe2a0;border-radius:14px;line-height:1.6}
+h1{margin:22px 0 0}.muted{color:#77758e}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:18px}
+.card,.panel{background:#fff;border:1px solid #eeeaf8;border-radius:17px;padding:18px;box-shadow:0 8px 24px #31206b08}
+.num{font-size:28px;font-weight:800;color:#6253e8;margin-top:5px}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:15px;margin-top:16px}
+h2{font-size:20px;margin:0 0 12px}.row{display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid #eeeaf8}
+.tag{font-size:12px;background:#eeeaff;color:#5c4bd6;border-radius:20px;padding:4px 9px}
+label{font-weight:600}input,select{width:100%;padding:11px;border:1px solid #ddd8f1;border-radius:10px;font:inherit;margin:5px 0 12px;background:#fff}
+button{border:0;border-radius:10px;padding:10px 14px;background:linear-gradient(110deg,#6253e8,#a34fd0);color:white;font:inherit;font-weight:700}
+.secondary{background:#eeeaff;color:#5c4bd6}.actions{display:flex;gap:8px;flex-wrap:wrap}footer{text-align:center;padding:25px;color:#77758e;font-size:13px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="brand">Microjob<span>20</span> · Admin Demo</div><a href="./index.html">← মূল সাইট</a></header>
+<main>
+<div class="notice"><b>সতর্কতা:</b> এটি শুধু ড্যাশবোর্ডের ডেমো। এখানে আসল Admin Login, সার্ভারভিত্তিক অনুমতি, ইউজার ডেটা বা টাকা লেনদেন নেই। GitHub Pages-এ প্রকাশ করলে URL জানা যে কেউ এই পেজ দেখতে পারবে। কোনো ব্যক্তিগত/আর্থিক তথ্য দেবে না।</div>
+<h1>অ্যাডমিন ড্যাশবোর্ড</h1><p class="muted">Microjob20 পরিচালনার নমুনা প্যানেল</p>
+<section class="grid">
+<div class="card"><span class="muted">মোট ইউজার (ডেমো)</span><div class="num">১২৮</div></div>
+<div class="card"><span class="muted">চলমান কাজ (ডেমো)</span><div class="num">০৮</div></div>
+<div class="card"><span class="muted">কুইজ (ডেমো)</span><div class="num">০৫</div></div>
+<div class="card"><span class="muted">রেফারেল হার</span><div class="num">১০%</div></div>
+</section>
+<section class="layout"><div class="panel"><h2>পরিচালনার বিভাগ</h2>
+<div class="row"><span>👥 ইউজার তালিকা</span><span class="tag">ডেমো</span></div>
+<div class="row"><span>📋 মাইক্রো টাস্ক</span><span class="tag">ডেমো</span></div>
+<div class="row"><span>🧠 কুইজ পরিচালনা</span><span class="tag">ডেমো</span></div>
+<div class="row"><span>🎁 রেফারেল কমিশন</span><span class="tag">১০% নমুনা</span></div>
+<div class="row"><span>💳 ওয়ালেট ও হিসাব</span><span class="tag">বন্ধ</span></div>
+<div class="row"><span>⚙️ সাইট সেটিংস</span><span class="tag">ডেমো</span></div>
+</div><div class="panel"><h2>নমুনা কাজ যোগ করো</h2>
+<label for="task">কাজের নাম</label><input id="task" placeholder="যেমন: প্রোফাইল পরিচিতি">
+<label for="cat">ক্যাটাগরি</label><select id="cat"><option>মাইক্রো টাস্ক</option><option>কুইজ</option><option>গেম</option></select>
+<label for="reward">নমুনা পয়েন্ট</label><input id="reward" type="number" min="0" placeholder="যেমন: ১০">
+<div class="actions"><button onclick="addTask()">ডেমো তালিকায় যোগ</button><button class="secondary" onclick="clearTasks()">মুছুন</button></div>
+<p id="msg" class="muted" aria-live="polite"></p><div id="added"></div>
+</div></section></main><footer>© 2026 Microjob20 · Admin UI Prototype</footer>
+<script>
+function addTask(){let n=document.getElementById('task').value.trim();if(!n){document.getElementById('msg').textContent='আগে কাজের নাম লিখো।';return}
+let d=document.createElement('div');d.className='row';let a=document.createElement('span');a.textContent=n+' · '+document.getElementById('cat').value;let b=document.createElement('span');b.className='tag';b.textContent=(document.getElementById('reward').value||'০')+' পয়েন্ট (ডেমো)';d.append(a,b);document.getElementById('added').append(d);document.getElementById('msg').textContent='শুধু এই ব্রাউজারে নমুনা হিসেবে যোগ হয়েছে; সার্ভারে সেভ হয়নি।';document.getElementById('task').value='';document.getElementById('reward').value=''}
+function clearTasks(){document.getElementById('added').replaceChildren();document.getElementById('msg').textContent='ডেমো তালিকা পরিষ্কার হয়েছে।'}
+</script></body></html>
